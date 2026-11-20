@@ -85,7 +85,7 @@ public class ModListParserTests
             [
                 new DeadlyStreamDownloadOption
                 {
-                    FileName = "example.zip",
+                    FileName = "Ajunta&#39;s Swords.7z",
                     RemoteFileId = "42"
                 }
             ]
@@ -95,6 +95,6 @@ public class ModListParserTests
 
         Assert.Equal("Example Mod", metadata.Title);
         Assert.Equal("1.2", metadata.VersionHistory);
-        Assert.Equal(new ModDownload("example.zip", "42"), Assert.Single(metadata.AvailableDownloads));
+        Assert.Equal(new ModDownload("Ajunta's Swords.7z", "42"), Assert.Single(metadata.AvailableDownloads));
     }
 }

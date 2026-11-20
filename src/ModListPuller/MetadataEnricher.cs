@@ -82,7 +82,7 @@ public sealed record ModMetadata(
         metadata.OriginalUploadDate,
         metadata.VersionHistoryText,
         metadata.AvailableDownloads
-            .Select(download => new ModDownload(download.FileName, download.RemoteFileId))
+            .Select(download => new ModDownload(WebUtility.HtmlDecode(download.FileName), download.RemoteFileId))
             .ToList());
 }
 
