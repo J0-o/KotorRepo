@@ -46,7 +46,10 @@ jobs:
                   ($new[0].mods | map({key: .url, value: .}) | from_entries) as $after |
                   ((($before | keys) + ($after | keys)) | unique[]) as $url |
                   select($before[$url] != $after[$url]) |
-                  "- \($game): \(($after[$url] // $before[$url]).name) \($url)"
+                  (if $after[$url] == null then "Remove"
+                   elif $before[$url] == null then "Add"
+                   else "Update" end) as $action |
+                  "- \($game): \($action) \(($after[$url] // $before[$url]).name) \($url)"
                 '
 
               rm "$previous"
