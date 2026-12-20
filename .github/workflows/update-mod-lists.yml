@@ -46,7 +46,7 @@ jobs:
                   ($new[0].mods | map({key: .url, value: .}) | from_entries) as $after |
                   ((($before | keys) + ($after | keys)) | unique[]) as $url |
                   select($before[$url] != $after[$url]) |
-                  "- \($game): \(($after[$url] // $before[$url]).name)"
+                  "- \($game): \(($after[$url] // $before[$url]).name) \($url)"
                 '
 
               rm "$previous"
@@ -91,7 +91,9 @@ jobs:
                   fields: [
                     {
                       name: "Updated mods",
-                      value: (if ($updated_mods | length) > 1024 then ($updated_mods[0:1021] + "...") else $updated_mods end),
+                      value: (if ($updated_mods | length) > 1024 then
+                        ($updated_mods[0:999] | split("\n") | .[:-1] + ["See commit for full list"] | join("\n"))
+                      else $updated_mods end),
                       inline: false
                     },
                     {name: "Repository", value: $repository, inline: true},
